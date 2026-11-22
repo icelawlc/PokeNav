@@ -1,7 +1,8 @@
 -- ============================================================================
 -- File: schema.sql
 -- Owner: DB Lead
--- Purpose: Creates the pokenav_db database and all 6 relational tables.
+-- Purpose: Creates the pokenav_db database and all 6 relational tables &
+--          populates each table with at least 10 records each.
 -- ============================================================================
 
 DROP DATABASE IF EXISTS pokenav_db;
