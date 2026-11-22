@@ -1,5 +1,8 @@
+-- ============================================================================
 -- File: schema.sql
--- Purpose: Defines the database and all 6 tables for the PokéNav application.
+-- Owner: DB Lead
+-- Purpose: Creates the pokenav_db database and all 6 relational tables.
+-- ============================================================================
 
 DROP DATABASE IF EXISTS pokenav_db;
 CREATE DATABASE pokenav_db;
