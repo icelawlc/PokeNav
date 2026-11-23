@@ -71,7 +71,25 @@ CREATE TABLE user_caught (
 );
 
 -- ---------------------------------------------------------------------------
--- Data: pokemon (#1-55). class and description are NULL for now.
+-- Data: locations (11 records - just the towns & cities + route 1 so far)
+-- ---------------------------------------------------------------------------
+
+INSERT INTO location (location_code, location_name, location_type, region) VALUES
+('LOC001', 'Pallet Town',     'Town',   'Kanto'),
+('LOC002', 'Viridian City',   'City',   'Kanto'),
+('LOC003', 'Pewter City',     'City',   'Kanto'),
+('LOC004', 'Cerulean City',   'City',   'Kanto'),
+('LOC005', 'Lavender Town',   'Town',   'Kanto'),
+('LOC006', 'Vermilion City',  'City',   'Kanto'),
+('LOC007', 'Celadon City',    'City',   'Kanto'),
+('LOC008', 'Fuchsia City',    'City',   'Kanto'),
+('LOC009', 'Cinnabar Island', 'Island', 'Kanto'),
+('LOC010', 'Indigo Plateau',  'League', 'Kanto'),
+('LOC011', 'Saffron City',    'City',   'Kanto'),
+('LOC012', 'Route 1',         'Route',  'Kanto');
+
+-- ---------------------------------------------------------------------------
+-- Data: pokemon (#1-#251)
 -- ---------------------------------------------------------------------------
 
 INSERT INTO pokemon (pokedex_num, pokemon_name, primary_type, secondary_type, class, height_m, weight_kg, description) VALUES
@@ -328,6 +346,17 @@ INSERT INTO pokemon (pokedex_num, pokemon_name, primary_type, secondary_type, cl
 (251, 'Celebi',     'Psychic',  'Grass',   'Mythical', 0.6,  5.0,   'This POKéMON wanders across time. Grass and trees flourish in the forests in which it has appeared.');
 
 -- ---------------------------------------------------------------------------
--- TODO: add at least 10 records each for location, users, pokemon_location,
+-- Data: users, add 5 more records to this guys.
+-- ---------------------------------------------------------------------------
+
+INSERT INTO users (last_name, first_name, hometown, registration_date) VALUES
+('Ketchum',  'Ash',   'Pallet Town',   '2026-11-23'),
+('Oak',      'Gary',  'Pallet Town',   '2026-11-23'),
+('Waterflower', 'Misty', 'Cerulean City', '2026-11-23'),
+('Pogi',      'Ice', 'Littleroot Town', '2026-11-23'),
+('Kua',       'Keith Isaac', 'Pasay City', '2026-11-23');
+
+-- ---------------------------------------------------------------------------
+-- TODO: add at least 10 records each for pokemon_location,
 --       user_target, and user_caught (in that order, because of the foreign keys).
 -- ---------------------------------------------------------------------------
