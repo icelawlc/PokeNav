@@ -44,7 +44,7 @@ CREATE TABLE pokemon_location (
   pokedex_num      INT,
   location_code    VARCHAR(10),
   encounter_method VARCHAR(30),
-  time_of_day      VARCHAR(10),
+  time_of_day      VARCHAR(20),
   spawn_rate       DECIMAL(5,2),
   min_level        INT,
   max_level        INT,
@@ -368,6 +368,27 @@ INSERT INTO pokemon (pokedex_num, pokemon_name, primary_type, secondary_type, cl
 (251, 'Celebi',     'Psychic',  'Grass',   'Mythical', 0.6,  5.0,   'This POKéMON wanders across time. Grass and trees flourish in the forests in which it has appeared.');
 
 -- ---------------------------------------------------------------------------
+-- Data: pokemon_location
+-- ---------------------------------------------------------------------------
+INSERT INTO pokemon_location
+(pokedex_num, location_code, encounter_method, time_of_day, spawn_rate, min_level, max_level) VALUES
+(19,  'LOC024', 'Walking',            'Night',       40.00, 3,  4),   -- Rattata, Johto Route 30
+(129, 'LOC025', 'Fishing (Old Rod)',  'Any',         85.00, 10, 10),  -- Magikarp, Johto Route 31
+(16,  'LOC012', 'Walking',            'Morning/Day', 45.00, 2,  4),   -- Pidgey, Kanto Route 1
+(25,  'LOC013', 'Walking',            'Any',         5.00,  4,  4),   -- Pikachu, Kanto Route 2
+(41,  'LOC014', 'Walking',            'Night',       30.00, 5,  5),   -- Zubat, Kanto Route 3
+(35,  'LOC019', 'Cave',               'Any',         5.00,  8,  8),   -- Clefairy, Mt. Moon
+(41,  'LOC020', 'Cave',               'Any',         10.00, 10, 10),  -- Zubat, Rock Tunnel (B1F)
+(163, 'LOC023', 'Walking',            'Night',       85.00, 2,  4),   -- Hoothoot, Johto Route 29
+(72,  'LOC026', 'Surfing',            'Any',         60.00, 15, 19),  -- Tentacool, Johto Route 32
+(54,  'LOC027', 'Surfing',            'Any',         90.00, 10, 19),  -- Psyduck, Ilex Forest
+(129, 'LOC016', 'Fishing (Good Rod)', 'Any',         35.00, 20, 20),  -- Magikarp, Kanto Route 22
+(118, 'LOC017', 'Surfing',            'Any',         90.00, 5,  14),  -- Goldeen, Kanto Route 24
+(74,  'LOC028', 'Cave',               'Any',         30.00, 6,  6),   -- Geodude, Union Cave
+(74,  'LOC029', 'Cave',               'Any',         60.00, 2,  4),   -- Geodude, Dark Cave (Route 31 side)
+(129, 'LOC032', 'Fishing (Old Rod)',  'Any',         100.00, 10, 10); -- Magikarp, Lake of Rage
+
+-- ---------------------------------------------------------------------------
 -- Data: users
 -- ---------------------------------------------------------------------------
 
@@ -384,6 +405,6 @@ INSERT INTO users (last_name, first_name, hometown, registration_date) VALUES
 ('Crespo', 'Carl Ayrton', 'Visayas', '2026-11-23');
 
 -- ---------------------------------------------------------------------------
--- TODO: add at least 10 records each for pokemon_location,
+-- TODO: add at least 10 records each for
 --       user_target, and user_caught (in that order, because of the foreign keys).
 -- ---------------------------------------------------------------------------
