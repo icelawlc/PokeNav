@@ -71,7 +71,7 @@ CREATE TABLE user_caught (
 );
 
 -- ---------------------------------------------------------------------------
--- Data: locations (11 records - just the towns & cities + route 1 so far)
+-- Data: locations (12 records - just the towns & cities + route 1 so far)
 -- ---------------------------------------------------------------------------
 
 INSERT INTO location (location_code, location_name, location_type, region) VALUES
