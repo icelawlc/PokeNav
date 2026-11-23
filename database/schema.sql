@@ -75,6 +75,7 @@ CREATE TABLE user_caught (
 -- ---------------------------------------------------------------------------
 
 INSERT INTO location (location_code, location_name, location_type, region) VALUES
+-- Kanto: 
 ('LOC001', 'Pallet Town',     'Town',   'Kanto'),
 ('LOC002', 'Viridian City',   'City',   'Kanto'),
 ('LOC003', 'Pewter City',     'City',   'Kanto'),
@@ -86,7 +87,28 @@ INSERT INTO location (location_code, location_name, location_type, region) VALUE
 ('LOC009', 'Cinnabar Island', 'Island', 'Kanto'),
 ('LOC010', 'Indigo Plateau',  'League', 'Kanto'),
 ('LOC011', 'Saffron City',    'City',   'Kanto'),
-('LOC012', 'Route 1',         'Route',  'Kanto');
+('LOC012', 'Route 1',         'Route',  'Kanto'),
+('LOC013', 'Route 2',         'Route',  'Kanto'),
+('LOC014', 'Route 3',         'Route',  'Kanto'),
+('LOC015', 'Route 4',         'Route',  'Kanto'),
+('LOC016', 'Route 22',        'Route',  'Kanto'),
+('LOC017', 'Route 24',        'Route',  'Kanto'),
+('LOC018', 'Viridian Forest', 'Forest', 'Kanto'),
+('LOC019', 'Mt. Moon',        'Cave',   'Kanto'),
+('LOC020', 'Rock Tunnel',     'Cave',   'Kanto'),
+-- Johto
+('LOC021', 'New Bark Town',   'Town',   'Johto'),
+('LOC022', 'Violet City',     'City',   'Johto'),
+('LOC023', 'Route 29',        'Route',  'Johto'),
+('LOC024', 'Route 30',        'Route',  'Johto'),
+('LOC025', 'Route 31',        'Route',  'Johto'),
+('LOC026', 'Route 32',        'Route',  'Johto'),
+('LOC027', 'Ilex Forest',     'Forest', 'Johto'),
+('LOC028', 'Union Cave',      'Cave',   'Johto'),
+('LOC029', 'Dark Cave',       'Cave',   'Johto'),
+('LOC030', 'Ruins of Alph',   'Ruins',  'Johto'),
+('LOC031', 'National Park',   'Park',   'Johto'),
+('LOC032', 'Lake of Rage',    'Lake',   'Johto');
 
 -- ---------------------------------------------------------------------------
 -- Data: pokemon (#1-#251)
