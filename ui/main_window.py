@@ -9,17 +9,15 @@ import customtkinter as ctk
 # from ui.pokemon_view import PokemonDexView
 from ui.pixel_widgets import PixelBox
 
-# Original Dark Slate & Emerald PokéNav Color Palette
-POKENAV_BG = "#1E293B"           # Dark slate device casing
-POKENAV_SIDEBAR = "#0F172A"      # Deep navy control panel
-POKENAV_ACCENT = "#10B981"       # PokéNav Emerald screen green
+POKENAV_BG = "#1E293B"           
+POKENAV_SIDEBAR = "#0F172A"     
+POKENAV_ACCENT = "#10B981"       
 POKENAV_ACCENT_HOVER = "#059669"
-POKENAV_SCREEN = "#162238"       # LCD screen inner panel
-BORDER_DARK = "#334155"          # Crisp pixel border
+POKENAV_SCREEN = "#162238"      
+BORDER_DARK = "#334155"        
 TEXT_LIGHT = "#F8FAFC"
 TEXT_MUTED = "#94A3B8"
 
-# Put your downloaded font at assets/fonts/pixel.ttf and set its exact Font Name here
 PIXEL_FONT_FAMILY = "PKMN RBYGSC"
 
 
@@ -51,7 +49,7 @@ class PokeNavApp(ctk.CTk):
         self._build_sidebar()
         self._build_main_screen()
 
-        # Load default Pokedex screen
+        # Load default Pokedex screen COMMENTED OUT KASI IM NOT DONE
         """ self.load_module("POKEDEX", "Browse, add, update & filter Gen I–II Pokemon.")"""
 
     def _build_sidebar(self):
@@ -217,6 +215,7 @@ class PokeNavApp(ctk.CTk):
         self.screen_title.configure(text=f"// {title}")
         self.dialog_label.configure(text=hint_text)
         """
+        # commented out bc im not done yettt
         if title == "POKEDEX":
             view = PokemonDexView(
                 self.content_frame,
@@ -235,3 +234,4 @@ class PokeNavApp(ctk.CTk):
             font=self.font_md
         )
         label.pack(expand=True)
+
