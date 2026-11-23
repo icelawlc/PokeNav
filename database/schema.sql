@@ -376,11 +376,11 @@ INSERT INTO users (last_name, first_name, hometown, registration_date) VALUES
 ('Oak',      'Gary',  'Pallet Town',   '2026-11-23'),
 ('Waterflower', 'Misty', 'Cerulean City', '2026-11-23'),
 ('Pogi',      'Ice', 'Littleroot Town', '2026-11-23'),
-('Kua',       'Keith Isaac', 'Pasay City', '2026-11-23');
-('Dela Cruz', 'Robin Luis', 'Laguna', '2026-11-23');
-('Manoos', 'Bien Gabriel', 'Laguna', '2026-11-23');
-('James', 'Lebron', 'Cleveland', '2026-11-23');
-('Doe', 'Jane', 'Malate', '2026-11-23');
+('Kua',       'Keith Isaac', 'Pasay City', '2026-11-23'),
+('Dela Cruz', 'Robin Luis', 'Laguna', '2026-11-23'),
+('Manoos', 'Bien Gabriel', 'Laguna', '2026-11-23'),
+('James', 'Lebron', 'Cleveland', '2026-11-23'),
+('Doe', 'Jane', 'Malate', '2026-11-23'),
 ('Crespo', 'Carl Ayrton', 'Visayas', '2026-11-23');
 
 -- ---------------------------------------------------------------------------
