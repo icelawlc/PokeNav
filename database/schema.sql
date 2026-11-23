@@ -346,7 +346,7 @@ INSERT INTO pokemon (pokedex_num, pokemon_name, primary_type, secondary_type, cl
 (251, 'Celebi',     'Psychic',  'Grass',   'Mythical', 0.6,  5.0,   'This POKéMON wanders across time. Grass and trees flourish in the forests in which it has appeared.');
 
 -- ---------------------------------------------------------------------------
--- Data: users, add 5 more records to this guys.
+-- Data: users
 -- ---------------------------------------------------------------------------
 
 INSERT INTO users (last_name, first_name, hometown, registration_date) VALUES
@@ -355,6 +355,11 @@ INSERT INTO users (last_name, first_name, hometown, registration_date) VALUES
 ('Waterflower', 'Misty', 'Cerulean City', '2026-11-23'),
 ('Pogi',      'Ice', 'Littleroot Town', '2026-11-23'),
 ('Kua',       'Keith Isaac', 'Pasay City', '2026-11-23');
+('Dela Cruz', 'Robin Luis', 'Laguna', '2026-11-23');
+('Manoos', 'Bien Gabriel', 'Laguna', '2026-11-23');
+('James', 'Lebron', 'Cleveland', '2026-11-23');
+('Doe', 'Jane', 'Malate', '2026-11-23');
+('Crespo', 'Carl Ayrton', 'Visayas', '2026-11-23');
 
 -- ---------------------------------------------------------------------------
 -- TODO: add at least 10 records each for pokemon_location,
