@@ -405,6 +405,31 @@ INSERT INTO users (last_name, first_name, hometown, registration_date) VALUES
 ('Crespo', 'Carl Ayrton', 'Visayas', '2026-11-23');
 
 -- ---------------------------------------------------------------------------
--- TODO: add at least 10 records each for
---       user_target, and user_caught (in that order, because of the foreign keys).
+-- Data: user_target (10 records; one Pokemon per user)
 -- ---------------------------------------------------------------------------
+INSERT INTO user_target (user_id, pokedex_num, date_targeted) VALUES
+(1, 25,  '2026-11-23'), -- Ash - Pikachu
+(2, 9,   '2026-11-23'), -- Gary - Blastoise
+(3, 118, '2026-11-23'), -- Misty - Goldeen
+(4, 54,  '2026-11-23'), -- Ice - Psyduck
+(5, 147, '2026-11-23'), -- Keith - Dratini
+(6, 150, '2026-11-23'), -- Robin - Mewtwo
+(7, 151, '2026-11-23'), -- Bien - Mew
+(8, 251, '2026-11-23'), -- Lebron - Celebi
+(9, 201, '2026-11-23'), -- Jane - Unown
+(10, 1,  '2026-11-23'); -- Carl - Bulbasaur
+
+-- ---------------------------------------------------------------------------
+-- Data: user_caught (10 records; one Pokemon per user)
+-- ---------------------------------------------------------------------------
+INSERT INTO user_caught (user_id, pokedex_num, date_caught) VALUES
+(1, 25,  '2026-11-24'), -- Ash - Pikachu
+(2, 9,   '2026-11-24'), -- Gary - Blastoise
+(3, 118, '2026-11-24'), -- Misty - Goldeen
+(4, 54,  '2026-11-24'), -- Ice - Psyduck
+(5, 147, '2026-11-24'), -- Keith - Dratini
+(6, 150, '2026-11-24'), -- Robin - Mewtwo
+(7, 151, '2026-11-24'), -- Bien - Mew
+(8, 251, '2026-11-24'), -- Lebron - Celebi
+(9, 201, '2026-11-24'), -- Jane - Unown
+(10, 1,  '2026-11-24'); -- Carl - Bulbasaur
