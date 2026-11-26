@@ -8,6 +8,8 @@ import os
 import customtkinter as ctk
 # from ui.pokemon_view import PokemonDexView
 from ui.pixel_widgets import PixelBox
+from ui.trainers_view import TrainersView
+from ui.reports_view import ReportsView
 
 POKENAV_BG = "#1E293B"           
 POKENAV_SIDEBAR = "#0F172A"     
@@ -226,6 +228,21 @@ class PokeNavApp(ctk.CTk):
             view.pack(fill="both", expand=True)
             return
         """
+
+        # for screens that are built, sidebar label -> view class
+        views = {
+            "TRAINERS": TrainersView,
+            "REPORTS": ReportsView,
+        }
+        if title in views:
+            view = views[title](
+                self.content_frame,
+                self.font_md,
+                self.font_sm,
+                status_callback=lambda msg: self.dialog_label.configure(text=msg)
+            )
+            view.pack(fill="both", expand=True)
+            return
 
         label = ctk.CTkLabel(
             self.content_frame,
