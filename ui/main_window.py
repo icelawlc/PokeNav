@@ -9,6 +9,8 @@ import customtkinter as ctk
 # from ui.pokemon_view import PokemonDexView
 from ui.pixel_widgets import PixelBox
 from ui.trainers_view import TrainersView
+from ui.locations_view import LocationsView
+from ui.target_list_view import TargetListView
 from ui.reports_view import ReportsView
 
 POKENAV_BG = "#1E293B"           
@@ -232,6 +234,8 @@ class PokeNavApp(ctk.CTk):
         # for screens that are built, sidebar label -> view class
         views = {
             "TRAINERS": TrainersView,
+            "LOCATIONS": LocationsView,
+            "TARGET LIST": TargetListView,
             "REPORTS": ReportsView,
         }
         if title in views:
