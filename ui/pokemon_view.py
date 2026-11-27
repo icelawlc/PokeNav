@@ -153,10 +153,17 @@ class PokemonDexView(ctk.CTkFrame):
         info_bar.pack_propagate(False)
 
         self.type_badge_label = ctk.CTkLabel(
-            info_bar, text="TYPE", width=68, height=28, corner_radius=0,
-            fg_color="#78C850", text_color=TEXT_LIGHT, font=self.font_sm
+         info_bar, text="TYPE", width=68, height=28, corner_radius=0,
+         fg_color="#78C850", text_color=TEXT_LIGHT, font=self.font_sm
+         )
+        self.type_badge_label.pack(side="left", padx=(8, 4), pady=6)
+
+        self.secondary_badge_label = ctk.CTkLabel(
+         info_bar, text="", width=0, height=28, corner_radius=0,
+         fg_color="transparent", text_color=TEXT_LIGHT, font=self.font_sm
         )
-        self.type_badge_label.pack(side="left", padx=8, pady=6)
+        self.secondary_badge_label.pack(side="left", padx=(0, 6), pady=6)
+
 
         self.meta_label = ctk.CTkLabel(
             info_bar, text="HT:-- WT:--", text_color=TEXT_LIGHT, font=self.font_sm
@@ -306,6 +313,18 @@ class PokemonDexView(ctk.CTkFrame):
         self.selected_pokemon = poke
         num = poke["pokedex_num"]
         ptype = poke["primary_type"]
+        stype = poke.get("secondary_type")
+        if stype:
+            sec_img = self._load_pixel_image(os.path.join("assets", "types", f"{stype.lower()}.png"), (64, 28))
+            if sec_img:
+                self.secondary_badge_label.configure(image=sec_img, text="", width=64, fg_color="transparent")
+            else:
+                self.secondary_badge_label.configure(
+                    image="", text=stype.upper(), width=68, fg_color=TYPE_COLORS.get(stype, "#64748B")
+                )
+        else:
+            self.secondary_badge_label.configure(image="", text="", width=0, fg_color="transparent")
+
 
         self.name_label.configure(text=f"#{num:03d} {poke['pokemon_name']}")
         self.meta_label.configure(text=f"{poke['class']} | {poke['height_m']}m | {poke['weight_kg']}kg")
@@ -335,7 +354,7 @@ class PokemonDexView(ctk.CTkFrame):
 
         modal = ctk.CTkToplevel(self)
         modal.title("Edit Pokemon" if edit else "Register New Pokemon")
-        modal.geometry("420x480")
+        modal.geometry("420x540")
         modal.configure(fg_color=POKENAV_BG)
         modal.grab_set()
 
@@ -344,6 +363,7 @@ class PokemonDexView(ctk.CTkFrame):
             ("pokedex_num", "Pokedex # (1-251):"),
             ("pokemon_name", "Pokemon Name:"),
             ("primary_type", "Primary Type:"),
+            ("secondary_type", "Secondary Type (Optional):"),
             ("class", "Rarity Class:"),
             ("height_m", "Height (m):"),
             ("weight_kg", "Weight (kg):"),
@@ -357,6 +377,12 @@ class PokemonDexView(ctk.CTkFrame):
                     modal, values=list(TYPE_COLORS.keys()), corner_radius=0,
                     fg_color=POKENAV_SIDEBAR, button_color=POKENAV_ACCENT
                 )
+            elif key == "secondary_type":
+                widget = ctk.CTkOptionMenu(
+                    modal, values=["None"] + list(TYPE_COLORS.keys()), corner_radius=0,
+                    fg_color=POKENAV_SIDEBAR, button_color=POKENAV_ACCENT
+                )
+                widget.set("None")
             elif key == "class":
                 widget = ctk.CTkOptionMenu(
                     modal, values=POKEMON_CLASSES[1:], corner_radius=0,
@@ -367,7 +393,8 @@ class PokemonDexView(ctk.CTkFrame):
             widget.pack(fill="x", padx=20, pady=2)
 
             if edit:
-                val = str(self.selected_pokemon.get(key, ""))
+                raw_val = self.selected_pokemon.get(key)
+                val = "None" if (key == "secondary_type" and not raw_val) else str(raw_val or "")
                 if isinstance(widget, ctk.CTkOptionMenu):
                     widget.set(val)
                 else:
@@ -381,6 +408,7 @@ class PokemonDexView(ctk.CTkFrame):
                 num = int(fields["pokedex_num"].get())
                 name = fields["pokemon_name"].get().strip()
                 ptype = fields["primary_type"].get()
+                stype = fields["secondary_type"].get()
                 pclass = fields["class"].get()
                 ht = float(fields["height_m"].get())
                 wt = float(fields["weight_kg"].get())
@@ -391,9 +419,9 @@ class PokemonDexView(ctk.CTkFrame):
                     return
 
                 if edit:
-                    update_pokemon(num, name, ptype, pclass, ht, wt, desc)
+                    update_pokemon(num, name, ptype, stype, pclass, ht, wt, desc)
                 else:
-                    add_pokemon(num, name, ptype, pclass, ht, wt, desc)
+                    add_pokemon(num, name, ptype, stype, pclass, ht, wt, desc)
 
                 modal.destroy()
                 self.refresh_list()
@@ -406,6 +434,7 @@ class PokemonDexView(ctk.CTkFrame):
             modal, text="SAVE RECORD", height=36, corner_radius=0,
             fg_color=POKENAV_ACCENT, text_color="#0F172A", font=self.font_md, command=save
         ).pack(fill="x", padx=20, pady=16)
+
 
     def delete_selected(self):
         if not self.selected_pokemon:

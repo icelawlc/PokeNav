@@ -7,30 +7,32 @@ Purpose: Handles database CRUD queries and filtering for the Pokémon Record.
 from database.db_connection import fetch_all, fetch_one, execute
 
 
-def add_pokemon(pokedex_num, pokemon_name, primary_type, p_class, height_m, weight_kg, description):
+def add_pokemon(pokedex_num, pokemon_name, primary_type, secondary_type, p_class, height_m, weight_kg, description):
     """Adds a new Pokémon record to the database."""
+    sec_val = secondary_type if secondary_type and secondary_type != "None" else None
     query = """
-        INSERT INTO pokemon (pokedex_num, pokemon_name, primary_type, class, height_m, weight_kg, description)
-        VALUES (%s, %s, %s, %s, %s, %s, %s)
+        INSERT INTO pokemon (pokedex_num, pokemon_name, primary_type, secondary_type, class, height_m, weight_kg, description)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
     """
     rows_affected, _ = execute(
         query,
-        (pokedex_num, pokemon_name, primary_type, p_class, height_m, weight_kg, description)
+        (pokedex_num, pokemon_name, primary_type, sec_val, p_class, height_m, weight_kg, description)
     )
     return rows_affected > 0
 
 
-def update_pokemon(pokedex_num, pokemon_name, primary_type, p_class, height_m, weight_kg, description):
+def update_pokemon(pokedex_num, pokemon_name, primary_type, secondary_type, p_class, height_m, weight_kg, description):
     """Updates an existing Pokémon record identified by Pokédex Number."""
+    sec_val = secondary_type if secondary_type and secondary_type != "None" else None
     query = """
         UPDATE pokemon
-        SET pokemon_name = %s, primary_type = %s, class = %s,
+        SET pokemon_name = %s, primary_type = %s, secondary_type = %s, class = %s,
             height_m = %s, weight_kg = %s, description = %s
         WHERE pokedex_num = %s
     """
     rows_affected, _ = execute(
         query,
-        (pokemon_name, primary_type, p_class, height_m, weight_kg, description, pokedex_num)
+        (pokemon_name, primary_type, sec_val, p_class, height_m, weight_kg, description, pokedex_num)
     )
     return rows_affected > 0
 
@@ -52,8 +54,8 @@ def filter_pokemon(primary_type=None, p_class=None, min_weight=None):
     params = []
 
     if primary_type and primary_type != "All":
-        query += " AND primary_type = %s"
-        params.append(primary_type)
+        query += " AND (primary_type = %s OR secondary_type = %s)"
+        params.extend([primary_type, primary_type])
     if p_class and p_class != "All":
         query += " AND class = %s"
         params.append(p_class)
