@@ -29,7 +29,7 @@ class PokeNavApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("POKENAV // Hoenn-Kanto-Johto Field Terminal")
+        self.title("POKENAV")
         self.geometry("1120x700")
         self.minsize(980, 620)
         ctk.set_appearance_mode("dark")
@@ -53,7 +53,7 @@ class PokeNavApp(ctk.CTk):
         self._build_sidebar()
         self._build_main_screen()
 
-        # Load default Pokedex screen COMMENTED OUT KASI IM NOT DONE
+        # Load default Pokedex screen 
         self.load_module("POKEDEX", "Browse, add, update & filter Gen I–II Pokemon.")
 
     def _build_sidebar(self):
@@ -218,18 +218,6 @@ class PokeNavApp(ctk.CTk):
         self.clear_content()
         self.screen_title.configure(text=f"// {title}")
         self.dialog_label.configure(text=hint_text)
-        """
-        # commented out bc im not done yettt
-        if title == "POKEDEX":
-            view = PokemonDexView(
-                self.content_frame,
-                self.font_md,
-                self.font_sm,
-                status_callback=lambda msg: self.dialog_label.configure(text=msg)
-            )
-            view.pack(fill="both", expand=True)
-            return
-        """
 
         # for screens that are built, sidebar label -> view class
         views = {
