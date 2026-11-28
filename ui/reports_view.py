@@ -12,7 +12,7 @@ from tkinter import ttk
 
 import customtkinter as ctk
 
-from models import user_dao, pokemon_dao, target_dao
+from models import user_dao, pokemon_dao, target_dao, encounter_dao
 
 TEXT_LIGHT = "#F8FAFC"
 TEXT_MUTED = "#94A3B8"
@@ -36,7 +36,7 @@ class ReportsView(ctk.CTkFrame):
             "Trainer Registration Report": (self.run_trainer_registration, "Cruz"),
             "Target Pokémon Report": (self.run_target_pokemon, "Dela Cruz"),
             "Pokémon Class Report": (self.run_pokemon_class, "Kua"),
-            "Region Report": (None, "Manoos"),
+            "Region Report": (self.run_region, "Manoos"),
         }
 
         self.grid_columnconfigure(0, weight=1)
@@ -190,3 +190,24 @@ class ReportsView(ctk.CTkFrame):
             )
 
         return columns, rows, summary
+
+    def run_region(self, year, month):
+        rows = encounter_dao.region_report(year, month)
+
+        columns = [
+            ("region", "REGION", 220),
+            ("trainer_count", "TOTAL TRAINERS", 200),
+        ]
+
+        period = f"{MONTHS[month - 1]} {year}"
+
+        if not rows:
+            summary = f"No region records found for {period}."
+        else:
+            summary = (
+                f"{len(rows)} region(s) found in {period}. "
+                "Each trainer is counted once per region."
+            )
+
+        return columns, rows, summary
+
