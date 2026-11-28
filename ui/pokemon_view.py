@@ -11,7 +11,8 @@ import customtkinter as ctk
 from PIL import Image
 from mysql.connector import Error
 from ui.pixel_widgets import PixelBox
-from models.pokemon_dao import add_pokemon, update_pokemon, delete_pokemon, filter_pokemon
+from models.pokemon_dao import add_pokemon, update_pokemon, delete_pokemon, filter_pokemon, get_next_pokedex_num
+
 
 POKENAV_BG = "#1E293B"
 POKENAV_SIDEBAR = "#0F172A"
@@ -354,7 +355,7 @@ class PokemonDexView(ctk.CTkFrame):
 
         modal = ctk.CTkToplevel(self)
         modal.title("Edit Pokemon" if edit else "Register New Pokemon")
-        modal.geometry("420x540")
+        modal.geometry("420x620")
         modal.configure(fg_color=POKENAV_BG)
         modal.grab_set()
 
@@ -401,6 +402,9 @@ class PokemonDexView(ctk.CTkFrame):
                     widget.insert(0, val)
                     if key == "pokedex_num":
                         widget.configure(state="disabled")
+            elif key == "pokedex_num":
+                widget.insert(0, str(get_next_pokedex_num()))
+
             fields[key] = widget
 
         def save():
@@ -414,8 +418,12 @@ class PokemonDexView(ctk.CTkFrame):
                 wt = float(fields["weight_kg"].get())
                 desc = fields["description"].get().strip()
 
-                if not (1 <= num <= 251) or not name or ht <= 0 or wt <= 0:
-                    messagebox.showerror("Invalid Input", "Pokedex # must be 1-251, Name is required, and Height/Weight must be > 0.")
+                if num < 1 or not name or ht <= 0 or wt <= 0:
+                    messagebox.showerror("Invalid Input", "Pokedex # must be >= 1, Name is required, and Height/Weight must be > 0.")
+                    return
+
+                if stype == ptype:
+                    messagebox.showerror("Invalid Typing", "Secondary Type cannot be the same as Primary Type.")
                     return
 
                 if edit:
@@ -428,7 +436,11 @@ class PokemonDexView(ctk.CTkFrame):
             except ValueError:
                 messagebox.showerror("Invalid Number", "Pokedex #, Height, and Weight must be valid numbers.")
             except Error as e:
-                messagebox.showerror("Database Error", f"Could not save Pokemon:\n{e}")
+                if e.errno == 1062:
+                    messagebox.showerror("Duplicate Pokedex #", f"Pokedex #{num} already exists! Please use a unique number.")
+                else:
+                    messagebox.showerror("Database Error", f"Could not save Pokemon:\n{e}")
+
 
         ctk.CTkButton(
             modal, text="SAVE RECORD", height=36, corner_radius=0,

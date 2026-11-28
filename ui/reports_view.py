@@ -12,7 +12,7 @@ from tkinter import ttk
 
 import customtkinter as ctk
 
-from models import user_dao
+from models import user_dao, pokemon_dao
 
 TEXT_LIGHT = "#F8FAFC"
 TEXT_MUTED = "#94A3B8"
@@ -35,7 +35,7 @@ class ReportsView(ctk.CTkFrame):
         self.reports = {
             "Trainer Registration Report": (self.run_trainer_registration, "Cruz"),
             "Target Pokémon Report": (None, "Dela Cruz"),
-            "Pokémon Class Report": (None, "Kua"),
+            "Pokémon Class Report": (self.run_pokemon_class, "Kua"),
             "Region Report": (None, "Manoos"),
         }
 
@@ -50,8 +50,9 @@ class ReportsView(ctk.CTkFrame):
 
         today = date.today()
         self.c_report = ctk.CTkComboBox(bar, values=list(self.reports), width=230,
-                                        font=self.font_sm, corner_radius=0,
-                                        fg_color=FIELD_BG, state="readonly")
+                                     font=self.font_sm, corner_radius=0,
+                                     fg_color=FIELD_BG, state="readonly",
+                                     command=self._on_report_change)
         self.c_report.set("Trainer Registration Report")
         self.c_month = ctk.CTkComboBox(bar, values=MONTHS, width=120, font=self.font_sm,
                                        corner_radius=0, fg_color=FIELD_BG, state="readonly")
@@ -71,6 +72,13 @@ class ReportsView(ctk.CTkFrame):
                                     font=self.font_sm, text_color=TEXT_MUTED, anchor="w",
                                     justify="left")
         self.summary.grid(row=1, column=0, sticky="ew", pady=(0, 6))
+
+    def _on_report_change(self, selected_report):
+     if selected_report == "Pokémon Class Report":
+         self.c_month.configure(state="disabled")
+     else:
+         self.c_month.configure(state="readonly")
+
 
     def _build_output(self):
         style = ttk.Style()
@@ -141,3 +149,21 @@ class ReportsView(ctk.CTkFrame):
             summary = (f"{total} trainer(s) registered in {period}. A trainer with targets "
                        f"of different types is counted under each type.")
         return columns, rows, summary
+
+    def run_pokemon_class(self, year, month):
+        rows = pokemon_dao.pokemon_class_report(year)
+        columns = [
+            ("month_name", "MONTH", 110),
+            ("pokemon_class", "POKÉMON CLASS", 150),
+            ("total_caught", "TOTAL CAUGHT", 110),
+            ("unique_trainers", "TRAINERS", 90),
+            ("trainers", "CAUGHT BY", 320),
+        ]
+        if not rows:
+            summary = f"No Pokémon catches recorded in {year}."
+        else:
+            total_catches = sum(r["total_caught"] for r in rows)
+            summary = (f"{total_catches} total Pokémon caught across {len(rows)} month/class "
+                        f"breakdown(s) in {year}.")
+        return columns, rows, summary
+

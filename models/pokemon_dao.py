@@ -5,6 +5,7 @@ Purpose: Handles database CRUD queries and filtering for the Pokémon Record.
 """
 
 from database.db_connection import fetch_all, fetch_one, execute
+from datetime import date
 
 
 def add_pokemon(pokedex_num, pokemon_name, primary_type, secondary_type, p_class, height_m, weight_kg, description):
@@ -65,3 +66,39 @@ def filter_pokemon(primary_type=None, p_class=None, min_weight=None):
 
     query += " ORDER BY pokedex_num ASC"
     return fetch_all(query, tuple(params))
+
+def get_next_pokedex_num():
+    """Returns the next available Pokédex number (MAX + 1)."""
+    row = fetch_one("SELECT COALESCE(MAX(pokedex_num), 0) + 1 AS next_num FROM pokemon")
+    return row["next_num"] if row else 1
+
+def pokemon_class_report(year):
+    """For a given year, returns each month and Pokémon class with:
+      - total_caught: total Pokémon caught of that class in that month
+      - unique_trainers: number of distinct trainers who caught that class
+      - trainers: comma-separated list of distinct trainer names
+    """
+    year = int(year)
+    start = date(year, 1, 1)
+    end = date(year + 1, 1, 1)
+
+    return fetch_all(
+        """
+        SELECT MONTH(uc.date_caught) AS month_num,
+               MONTHNAME(uc.date_caught) AS month_name,
+               p.class AS pokemon_class,
+               COUNT(*) AS total_caught,
+               COUNT(DISTINCT uc.user_id) AS unique_trainers,
+               GROUP_CONCAT(DISTINCT CONCAT(u.first_name, ' ', u.last_name)
+                            ORDER BY CONCAT(u.first_name, ' ', u.last_name)
+                            SEPARATOR ', ') AS trainers
+        FROM user_caught uc
+        JOIN pokemon p ON p.pokedex_num = uc.pokedex_num
+        JOIN users u   ON u.user_id = uc.user_id
+        WHERE uc.date_caught >= %s
+          AND uc.date_caught <  %s
+        GROUP BY MONTH(uc.date_caught), MONTHNAME(uc.date_caught), p.class
+        ORDER BY MONTH(uc.date_caught) ASC, total_caught DESC, p.class ASC
+        """,
+        (start, end),
+    )
