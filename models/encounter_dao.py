@@ -156,3 +156,36 @@ def get_locations():
         "SELECT location_code, location_name FROM location "
         "ORDER BY location_code ASC"
     )
+
+
+# ---------------------------------------------------------------------------
+# Region Report
+# ---------------------------------------------------------------------------
+
+def region_report(year, month):
+    """Return the number of distinct trainers per region."""
+
+    return fetch_all(
+        """
+        SELECT
+            l.region,
+            COUNT(DISTINCT ut.user_id) AS trainer_count
+
+        FROM user_target ut
+
+        JOIN pokemon_location pl
+            ON ut.pokedex_num = pl.pokedex_num
+
+        JOIN location l
+            ON pl.location_code = l.location_code
+
+        WHERE YEAR(ut.date_targeted) = %s
+            AND MONTH(ut.date_targeted) = %s
+
+        GROUP BY l.region
+
+        ORDER BY l.region ASC
+        """,
+        (year, month)
+    )
+
