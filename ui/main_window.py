@@ -11,6 +11,7 @@ from ui.pixel_widgets import PixelBox
 from ui.trainers_view import TrainersView
 from ui.locations_view import LocationsView
 from ui.target_list_view import TargetListView
+from ui.caught_log_view import CaughtLogView
 from ui.reports_view import ReportsView
 
 POKENAV_BG = "#1E293B"           
@@ -225,6 +226,7 @@ class PokeNavApp(ctk.CTk):
             "TRAINERS": TrainersView,
             "LOCATIONS": LocationsView,
             "TARGET LIST": TargetListView,
+            "CAUGHT LOG": CaughtLogView,
             "REPORTS": ReportsView,
         }
         if title in views:
