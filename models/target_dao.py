@@ -178,3 +178,37 @@ def get_pokemon_for_targets():
         ORDER BY pokedex_num
         """
     )
+
+
+# ---------------------------------------------------------------------------
+# Target Pokemon Report
+# ---------------------------------------------------------------------------
+
+def target_pokemon_report(year, month):
+    """Return target and caught trainer counts per Pokemon."""
+
+    return fetch_all(
+        """
+        SELECT
+            p.pokemon_name,
+            COUNT(DISTINCT ut.user_id) AS target_count,
+            COUNT(DISTINCT uc.user_id) AS caught_count
+
+        FROM user_target ut
+
+        JOIN pokemon p
+            ON ut.pokedex_num = p.pokedex_num
+
+        LEFT JOIN user_caught uc
+            ON ut.user_id = uc.user_id
+            AND ut.pokedex_num = uc.pokedex_num
+
+        WHERE YEAR(ut.date_targeted) = %s
+            AND MONTH(ut.date_targeted) = %s
+
+        GROUP BY p.pokedex_num, p.pokemon_name
+
+        ORDER BY target_count DESC, p.pokemon_name ASC
+        """,
+        (year, month)
+    )
