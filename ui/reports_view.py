@@ -118,15 +118,22 @@ class ReportsView(ctk.CTkFrame):
         self.summary.configure(text=summary)
         self.status(f"{name} for {self.c_month.get()} {year} generated.")
 
+   
     def show_table(self, columns, rows):
-        """columns: list of (dict key, heading, width). rows: list of dicts."""
         self.table.delete(*self.table.get_children())
         self.table.configure(columns=[c[0] for c in columns])
+
         for key, heading, width in columns:
             self.table.heading(key, text=heading)
-            self.table.column(key, width=width, anchor="w")
+
+            if key in ("trainers", "pokemon_name"):
+                self.table.column(key, width=width, anchor="w")
+            else:
+                self.table.column(key, width=width, anchor="center")
+
         for row in rows:
             self.table.insert("", "end", values=[row[c[0]] for c in columns])
+
 
     # ------------------------------------------------------------- 
     # reports
