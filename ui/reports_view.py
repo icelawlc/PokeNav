@@ -12,7 +12,7 @@ from tkinter import ttk
 
 import customtkinter as ctk
 
-from models import user_dao, pokemon_dao
+from models import user_dao, pokemon_dao, target_dao
 
 TEXT_LIGHT = "#F8FAFC"
 TEXT_MUTED = "#94A3B8"
@@ -34,7 +34,7 @@ class ReportsView(ctk.CTkFrame):
         # report name = method that runs it, owner, if None = not built yet
         self.reports = {
             "Trainer Registration Report": (self.run_trainer_registration, "Cruz"),
-            "Target Pokémon Report": (None, "Dela Cruz"),
+            "Target Pokémon Report": (self.run_target_pokemon, "Dela Cruz"),
             "Pokémon Class Report": (self.run_pokemon_class, "Kua"),
             "Region Report": (None, "Manoos"),
         }
@@ -167,3 +167,26 @@ class ReportsView(ctk.CTkFrame):
                         f"breakdown(s) in {year}.")
         return columns, rows, summary
 
+
+    def run_target_pokemon(self, year, month):
+
+        rows = target_dao.target_pokemon_report(year, month)
+
+        columns = [
+            ("pokemon_name", "POKÉMON", 220),
+            ("target_count", "TARGETED BY", 160),
+            ("caught_count", "CAUGHT BY", 160),
+        ]
+
+        period = f"{MONTHS[month - 1]} {year}"
+
+        if not rows:
+            summary = f"No target Pokémon recorded in {period}."
+
+        else:
+            summary = (
+                f"{len(rows)} different Pokémon targeted "
+                f"in {period}."
+            )
+
+        return columns, rows, summary
