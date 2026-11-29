@@ -4,9 +4,6 @@ Owner: Enrique Mateo A. Cruz
 Purpose: 
 """
 
-#BTW THIS NEEDS OTHER REPORTS SO PLZ LINK
-
-
 from datetime import date
 from tkinter import ttk
 
